@@ -80,3 +80,5 @@ The measured EC2 kernel had `CONFIG_SCHED_CLASS_EXT=y`. The baseline used the st
 ## Page-cache experiment
 
 A separate CPU-only experiment measured the cost of evicting blocks with overlapping readers. The burst-aware oracle reduced steady-workload p99 by 31.45% against stock, but its advantage disappeared after its labels became stale. [Benchmark](experiments/page-cache/bench.py) and [Sydney oracle results](experiments/page-cache/sydney-oracle/summary.txt).
+
+The follow-up [read-only tracer experiment](experiments/page-cache/shift.md) correctly placed 99.6% of its pins in the new burst class after one observation window. Its paired median p99 was 0.72% worse than stock; the oracle improved p99 by 25.06%. Identifying the burst class alone did not demonstrate a reclaim-policy win. [Sydney results](experiments/page-cache/sydney-shift/summary.txt) and [per-epoch measurements](experiments/page-cache/sydney-shift/epochs.csv).

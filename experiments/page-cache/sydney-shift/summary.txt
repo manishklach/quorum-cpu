@@ -1,0 +1,23 @@
+epoch arm           p99_ms   reads/s  burst_pins_%  update_ms  score_ms
+    0 stock          1.543    2668.9            -       0.25      0.02
+    0 tracer         1.152    2669.3         49.6     232.69     25.19
+    0 oracle         1.079    2669.3        100.0     229.07      0.05
+    0 stock-traced   1.455    2669.0            -       0.24     25.34
+    1 stock          1.117    2669.4            -       0.12      0.01
+    1 tracer         1.072    2669.3         99.2      34.92     24.05
+    1 oracle         1.012    2669.1        100.0       0.29      0.04
+    1 stock-traced   1.121    2669.5            -       0.12     24.16
+    2 stock          1.065    2669.4            -       0.12      0.01
+    2 tracer         1.227    2669.4          0.8       3.82     23.97
+    2 oracle         0.976    2669.3        100.0      35.30      0.04
+    2 stock-traced   1.031    2669.5            -       0.12     24.11
+    3 stock          1.203    2669.5            -       0.12      0.01
+    3 tracer         1.195    2669.2         99.6      23.20     24.02
+    3 oracle         0.922    2669.2        100.0       0.29      0.04
+    3 stock-traced   1.119    2669.4            -       0.12     24.15
+epoch 2 tracer paired p99 reduction vs stock: -10.97% (exploratory 95% bootstrap -31.95 to 9.83%).
+epoch 2 oracle paired p99 reduction vs stock: 9.16% (exploratory 95% bootstrap -0.83 to 19.52%).
+epoch 2 stock-traced paired p99 reduction vs stock: 3.54% (exploratory 95% bootstrap -20.32 to 20.47%).
+epoch 3 tracer paired p99 reduction vs stock: -0.72% (exploratory 95% bootstrap -15.77 to 13.25%).
+epoch 3 oracle paired p99 reduction vs stock: 25.06% (exploratory 95% bootstrap 18.90 to 29.76%).
+epoch 3 stock-traced paired p99 reduction vs stock: 6.77% (exploratory 95% bootstrap -2.86 to 8.33%).
