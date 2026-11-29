@@ -36,6 +36,8 @@ The table shows each service at 1x, 3x, and 5x. **%of1x** is the median of goodp
 
 **lag_med_ms** and **lag_max_ms** summarize the per-trial maximum arrival delay. Both services share the generator, so their lag figures repeat. Compare these delays with the 100 ms deadline. A large maximum flags a possible generator delay; the CSV cannot tell how many arrivals experienced it.
 
+The aggregate verdict sums both services within each seed, divides 5x by 1x, then takes the median. A ratio at or below 50% hits the cliff threshold. As a conservative diagnostic, any 1x or 5x trial with maximum arrival lag of at least 50 ms (half the deadline) makes the interpretation inconclusive. The numeric threshold result still prints. A zero aggregate baseline makes the ratio undefined.
+
 ## Read the result
 
 The terminal prints absolute on-time requests per second and paired ratios to 1x. Rising rejections with stable goodput indicate a plateau. A falling success percentage by itself does not demonstrate collapse. Inspect each service and arrival lag before interpreting an aggregate decline.

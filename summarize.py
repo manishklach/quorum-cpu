@@ -48,3 +48,35 @@ for service in (0, 1):
         print(f"{service:>3} {load:>3}x {len(seeds):>5} {good:>7.1f} {relative:>6} "
               f"{percentage('rejected'):>10} {percentage('expired'):>9} "
               f"{median(lag):>11.2f} {max(lag):>11.2f}")
+
+# Compare aggregate goodput within each trace seed before taking the median.
+paired_ratios = []
+for seed in seeds:
+    base = sum(runs[1, svc][seed]["goodput"] for svc in (0, 1))
+    overload = sum(runs[5, svc][seed]["goodput"] for svc in (0, 1))
+    if base > 0:
+        paired_ratios.append(overload / base)
+
+high_lag_ms = 50  # Half the benchmark's 100 ms request deadline.
+high_lag = False
+for load in (1, 5):
+    # Both service rows report the same trial-wide maximum.
+    peaks = [row["max_arrival_lag_ms"] for row in runs[load, 0].values()]
+    count = sum(peak >= high_lag_ms for peak in peaks)
+    if count:
+        high_lag = True
+        print(f"HIGH ARRIVAL LAG at {load}x: {count}/{len(peaks)} trials "
+              f"reached {high_lag_ms} ms (worst {max(peaks):.2f} ms).")
+
+if len(paired_ratios) != len(seeds):
+    print("Aggregate 5x/1x: undefined; zero baseline goodput in a paired trial.")
+    print("50% cliff threshold: unknown. Verdict: INCONCLUSIVE.")
+else:
+    ratio = median(paired_ratios)
+    hit = ratio <= 0.5
+    print(f"Aggregate 5x/1x (paired median): {ratio:.2%}")
+    print(f"50% cliff threshold: {'HIT' if hit else 'NOT HIT'}")
+    if high_lag:
+        print("Verdict: INCONCLUSIVE due to high arrival lag.")
+    else:
+        print("Verdict:", "CLIFF OBSERVED" if hit else "NO CLIFF OBSERVED")
