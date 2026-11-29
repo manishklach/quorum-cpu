@@ -2,6 +2,20 @@
 
 When a request needs five valid replies from eight workers, the sixth reply has no value to the caller. Which workers should get scarce CPU time while the fifth reply is still outstanding? This Linux experiment measures how far a shared userspace coordinator can go under overload before a kernel scheduling interface would earn its complexity.
 
+## Sydney EC2 result
+
+On November 29, 2026, one Sydney `c6g.2xlarge` ran the adaptive userspace baseline with ten paired seeds and 30-second trials. Calibration set 1x offered load at 78.12 requests/s.
+
+| Offered load | Median on-time requests/s | Median paired goodput vs. 1x |
+|---|---:|---:|
+| 1x | 78.8 | 100.0% |
+| 3x | 79.2 | 100.7% |
+| 5x | 80.1 | 101.7% |
+
+**Decision: stop the kernel-scheduler experiment for this workload.** The preregistered gate required 5x goodput to fall to 50% or less of baseline. Both services sustained their baseline throughput as admission rejections rose. At 5x, zero of 117,575 arrivals were at least 50 ms late, so generator lag did not trigger the inconclusive-result rule. These measurements test the userspace collapse hypothesis only; a kernel implementation was never benchmarked.
+
+[Raw CSV](results/2026-11-29-sydney/baseline.csv) · [Per-service and lag summary](results/2026-11-29-sydney/summary.txt) · [Calibration and trial log](results/2026-11-29-sydney/baseline.log) · [Host and benchmark revision](results/2026-11-29-sydney/host.txt) · [SHA-256 checksums](results/2026-11-29-sydney/SHA256SUMS)
+
 ## Run the baseline
 
 On Linux with Python 3, g++, and at least five available logical CPUs for the reference configuration:
@@ -57,7 +71,7 @@ The aggregate verdict sums both services within each seed, divides 5x by 1x, the
 
 The terminal prints absolute on-time requests per second and paired ratios to 1x. Rising rejections with stable goodput indicate a plateau. A falling success percentage by itself does not demonstrate collapse. Inspect each service and arrival lag before interpreting an aggregate decline.
 
-The delivered implementation is the adaptive userspace arm. A short Linux/WSL smoke run verified compilation, calibration, and reporting. EC2 performance and kernel compatibility await measurement.
+The measured EC2 kernel had `CONFIG_SCHED_CLASS_EXT=y`. The baseline used the stock scheduler.
 
 - [EC2 setup, topology checks, and execution](docs/ec2.md)
 - [Experimental protocol, decision thresholds, and limitations](docs/experiment.md)

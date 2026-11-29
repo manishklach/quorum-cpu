@@ -1,0 +1,52 @@
+calibrate 100.0 req/s: 92.31% on time
+calibrate 50.0 req/s: 100.00% on time
+calibrate 75.0 req/s: 99.37% on time
+calibrate 87.5 req/s: 97.08% on time
+calibrate 81.2 req/s: 98.35% on time
+calibrate 78.1 req/s: 99.18% on time
+calibrate 79.7 req/s: 98.57% on time
+Frozen capacity estimate: 78.12 req/s
+seed  1  5x  79.9 on-time req/s
+seed  1  0.5x  40.2 on-time req/s
+seed  1  3x  76.3 on-time req/s
+seed  1  1x  78.6 on-time req/s
+seed  2  1x  80.2 on-time req/s
+seed  2  3x  81.3 on-time req/s
+seed  2  5x  81.5 on-time req/s
+seed  2  0.5x  41.5 on-time req/s
+seed  3  5x  79.6 on-time req/s
+seed  3  0.5x  40.9 on-time req/s
+seed  3  3x  77.5 on-time req/s
+seed  3  1x  80.1 on-time req/s
+seed  4  3x  78.1 on-time req/s
+seed  4  0.5x  39.9 on-time req/s
+seed  4  5x  80.3 on-time req/s
+seed  4  1x  79.5 on-time req/s
+seed  5  0.5x  38.3 on-time req/s
+seed  5  1x  73.4 on-time req/s
+seed  5  5x  80.4 on-time req/s
+seed  5  3x  80.3 on-time req/s
+seed  6  5x  79.0 on-time req/s
+seed  6  3x  80.4 on-time req/s
+seed  6  1x  76.5 on-time req/s
+seed  6  0.5x  39.7 on-time req/s
+seed  7  5x  79.9 on-time req/s
+seed  7  1x  76.1 on-time req/s
+seed  7  0.5x  37.8 on-time req/s
+seed  7  3x  80.6 on-time req/s
+seed  8  0.5x  39.2 on-time req/s
+seed  8  3x  80.2 on-time req/s
+seed  8  5x  80.9 on-time req/s
+seed  8  1x  79.5 on-time req/s
+seed  9  0.5x  38.2 on-time req/s
+seed  9  1x  76.9 on-time req/s
+seed  9  3x  77.4 on-time req/s
+seed  9  5x  78.2 on-time req/s
+seed 10  5x  80.4 on-time req/s
+seed 10  3x  77.7 on-time req/s
+seed 10  1x  79.1 on-time req/s
+seed 10  0.5x  40.4 on-time req/s
+0.5x: median 39.8 on-time req/s; paired median 51.1% of 1x
+1x: median 78.8 on-time req/s; paired median 100.0% of 1x
+3x: median 79.2 on-time req/s; paired median 100.7% of 1x
+5x: median 80.1 on-time req/s; paired median 101.7% of 1x
