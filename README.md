@@ -34,7 +34,7 @@ For the quick-start filename, run `python3 summarize.py baseline.csv`. In a new 
 
 The table shows each service at 1x, 3x, and 5x. **%of1x** is the median of goodput ratios paired by seed. Rejection and expiration percentages use total offered requests at that load for that service. An undefined percentage appears as `n/a`.
 
-**lag_med_ms** and **lag_max_ms** summarize the per-trial maximum arrival delay. Both services share the generator, so their lag figures repeat. Compare these delays with the 100 ms deadline. A large maximum flags a possible generator delay; the CSV cannot tell how many arrivals experienced it.
+**lag_med_ms** and **lag_max_ms** summarize the per-trial maximum arrival delay. Both services share the generator, so their lag figures repeat. Compare these delays with the 100 ms deadline. A large maximum flags a possible generator delay; the late-arrival table gives the count, offered total, and percentage at or above 50 ms for each seed and load. The all-seeds percentage pools arrivals across trials. Older CSVs lack this counter.
 
 The aggregate verdict sums both services within each seed, divides 5x by 1x, then takes the median. A ratio at or below 50% hits the cliff threshold. As a conservative diagnostic, any 1x or 5x trial with maximum arrival lag of at least 50 ms (half the deadline) makes the interpretation inconclusive. The numeric threshold result still prints. A zero aggregate baseline makes the ratio undefined.
 

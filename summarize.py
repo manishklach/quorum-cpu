@@ -11,7 +11,9 @@ loads = (1, 3, 5)
 runs = {}
 try:
     with open(args.csv_path, newline="") as stream:
-        for row in csv.DictReader(stream):
+        reader = csv.DictReader(stream)
+        has_counts = 'arrivals_late_50ms' in (reader.fieldnames or [])
+        for row in reader:
             load = float(row["multiple"])
             if load not in loads:
                 continue
@@ -22,6 +24,8 @@ try:
                 parser.error(f"duplicate row for load/service {key}, seed {seed}")
             trials[seed] = {name: float(row[name]) for name in
                             ("offered", "rejected", "expired", "goodput", "max_arrival_lag_ms")}
+            if has_counts:
+                trials[seed]['arrivals_late_50ms'] = float(row['arrivals_late_50ms'])
 except (OSError, KeyError, ValueError, TypeError, csv.Error) as exc:
     parser.error(str(exc))
 
@@ -48,6 +52,24 @@ for service in (0, 1):
         print(f"{service:>3} {load:>3}x {len(seeds):>5} {good:>7.1f} {relative:>6} "
               f"{percentage('rejected'):>10} {percentage('expired'):>9} "
               f"{median(lag):>11.2f} {max(lag):>11.2f}")
+
+if has_counts:
+    print("\nArrivals handled at least 50 ms late (both services)")
+    print("load  seed  late/offered  affected")
+    for load in loads:
+        total_late = total_offered = 0
+        for seed in sorted(seeds):
+            rows = [runs[load, svc][seed] for svc in (0, 1)]
+            late = int(sum(r["arrivals_late_50ms"] for r in rows))
+            offered = int(sum(r["offered"] for r in rows))
+            total_late += late
+            total_offered += offered
+            pct = f"{100 * late / offered:.3f}%" if offered else "n/a"
+            print(f"{load}x  {seed:>5}  {late}/{offered}  {pct}")
+        pct = f"{100 * total_late / total_offered:.3f}%" if total_offered else "n/a"
+        print(f"{load}x    all  {total_late}/{total_offered}  {pct}")
+else:
+    print("Late-arrival counts unavailable in this older CSV.")
 
 # Compare aggregate goodput within each trace seed before taking the median.
 paired_ratios = []

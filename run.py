@@ -31,7 +31,7 @@ def passes(rate):
 
 with open(a.out,"x",newline="") as f:
     w = csv.writer(f)
-    w.writerow("capacity,multiple,seed,seconds,service,offered,on_time,rejected,expired,goodput,max_arrival_lag_ms".split(","))
+    w.writerow("capacity,multiple,seed,seconds,service,offered,on_time,rejected,expired,goodput,max_arrival_lag_ms,arrivals_late_50ms".split(","))
     lo,hi = 0,100
     while passes(hi):
         lo,hi = hi,hi*2

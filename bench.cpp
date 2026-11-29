@@ -71,7 +71,7 @@ int main(int argc,char** argv){
     CPU_ZERO(&set);CPU_SET(cpus.back(),&set);if(sched_setaffinity(0,sizeof(set),&set))return 2;
     std::mt19937 rng(atoi(argv[3]));
     std::exponential_distribution<double> gap(rate);
-    int offered[2]{},good[2]{},rejected[2]{},late[2]{},owners[slots]{},serial=0;
+    int delayed[2]{}, offered[2]{},good[2]{},rejected[2]{},late[2]{},owners[slots]{},serial=0;
     std::map<int,Job> jobs;
     double start=now()+0.05,arrival=start+gap(rng),maxLag=0;
     while(arrival<start+duration || !jobs.empty()){
@@ -80,7 +80,10 @@ int main(int argc,char** argv){
             int hot=int((arrival-start)*4)%2,svc=(rng()%5)?hot:1-hot;
             Job j{arrival+.100,svc,++serial};
             for(int& n:j.units)n=(rng()%10==0)?600:60;
-            offered[svc]++;maxLag=std::max(maxLag,t-arrival);
+            const double arrivalLag = now() - arrival;
+            offered[svc]++;
+            if (arrivalLag >= 0.050) delayed[svc]++;
+            maxLag = std::max(maxLag, arrivalLag);
             if(jobs.size()>=size_t(cores*4))rejected[svc]++;
             else jobs.emplace(j.id,j);
             arrival+=gap(rng);
@@ -122,6 +125,6 @@ int main(int argc,char** argv){
         std::this_thread::sleep_for(std::chrono::microseconds(50));
     }
     for(auto pid:children){kill(pid,SIGTERM);waitpid(pid,nullptr,0);}
-    for(int s=0;s<2;s++)printf("%d,%d,%d,%d,%d,%.3f,%.3f\n",s,offered[s],good[s],rejected[s],late[s],good[s]/duration,maxLag*1000);
+    for(int s=0;s<2;s++)printf("%d,%d,%d,%d,%d,%.3f,%.3f,%d\n",s,offered[s],good[s],rejected[s],late[s],good[s]/duration,maxLag*1000,delayed[s]);
 }
 
