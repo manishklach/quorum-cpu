@@ -76,3 +76,7 @@ The measured EC2 kernel had `CONFIG_SCHED_CLASS_EXT=y`. The baseline used the st
 - [EC2 setup, topology checks, and execution](docs/ec2.md)
 - [Experimental protocol, decision thresholds, and limitations](docs/experiment.md)
 - [Source files and CSV reference](docs/reference.md)
+
+## Page-cache experiment
+
+A separate CPU-only experiment measured the cost of evicting blocks with overlapping readers. The burst-aware oracle reduced steady-workload p99 by 31.45% against stock, but its advantage disappeared after its labels became stale. [Benchmark](experiments/page-cache/bench.py) and [Sydney oracle results](experiments/page-cache/sydney-oracle/summary.txt).

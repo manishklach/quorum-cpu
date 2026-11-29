@@ -1,0 +1,11 @@
+Linux ip-172-31-9-78 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:51:09 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+CPU CORE SOCKET ONLINE
+  0    0      0    yes
+  1    1      0    yes
+  2    2      0    yes
+  3    3      0    yes
+  4    4      0    yes
+  5    5      0    yes
+  6    6      0    yes
+  7    7      0    yes
+4b527926a56c103010917fe40e93d0d74af65398587a09052145303b8e5de7c4  bench.py

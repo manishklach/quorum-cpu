@@ -1,0 +1,9 @@
+arm,median_trial_p99_ms,median_throughput_reads_per_sec,median_summed_read_wait_ms,median_physical_MiB
+stock,1.530,2668.13,3941.3,108.81
+popularity,1.566,2667.36,3859.3,121.79
+oracle,1.049,2668.67,2467.3,173.87
+Stronger baseline: stock. Paired median p99 reduction: 31.45%; exploratory seed bootstrap 95% interval [27.35, 40.02]%.
+Paired median throughput retention: 100.00%
+Phase reversal: popularity p99 ms 1.478278
+Phase reversal: oracle p99 ms 1.524712
+Phase reversal: stock p99 ms 1.521795
