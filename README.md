@@ -14,6 +14,21 @@ python3 -u run.py --cal-seconds 15 --seconds 30 --seeds 10 --out baseline.csv
 
 The runner builds the C++17 binary itself. Use a fresh output filename for each run. For a wiring check, use one second for both durations and one seed. The full run spends 20 minutes on evaluation plus calibration and startup.
 
+## First EC2 measurement
+
+The userspace baseline is ready to run on a CPU-only EC2 host. Follow the [EC2 runbook](docs/ec2.md) for the Ubuntu ARM64 image, build tools, and CPU topology check. On the reference `c6g.2xlarge`, confirm that the four worker CPUs and the coordinator CPU occupy distinct cores. Use the stock Linux scheduler.
+
+From the cloned repository, collect the ten-seed baseline and its summary together:
+
+~~~bash
+set -o pipefail
+RUN="ec2-baseline-$(date -u +%Y%m%dT%H%M%SZ)"
+python3 -u run.py --cal-seconds 15 --seconds 30 --seeds 10 --out "$RUN.csv" | tee "$RUN.log" &&
+  python3 summarize.py "$RUN.csv" | tee "$RUN-summary.log"
+~~~
+
+Save the CSV, both logs, and the host details from the runbook. Use the aggregate 5x/1x ratio and the arrival-lag verdict to decide whether the cliff warrants a userspace tuning run. A reproducible cliff after tuning is the gate for testing a stock scx scheduler before custom kernel work.
+
 ## What runs
 
 Two service processes each own eight persistent workers. A coordinator on a separate logical CPU generates arrivals, grants execution permits, and accepts completions. Requests need five completions within 100 ms. The offered traffic alternates its preferred service every quarter second. CPU jobs use a fixed amount of integer arithmetic with occasional long jobs. Workers check permits between computation blocks and sleep on futexes when parked.
