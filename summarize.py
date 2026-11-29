@@ -53,6 +53,7 @@ for service in (0, 1):
               f"{percentage('rejected'):>10} {percentage('expired'):>9} "
               f"{median(lag):>11.2f} {max(lag):>11.2f}")
 
+lag_confounded = False
 if has_counts:
     print("\nArrivals handled at least 50 ms late (both services)")
     print("load  seed  late/offered  affected")
@@ -68,6 +69,11 @@ if has_counts:
             print(f"{load}x  {seed:>5}  {late}/{offered}  {pct}")
         pct = f"{100 * total_late / total_offered:.3f}%" if total_offered else "n/a"
         print(f"{load}x    all  {total_late}/{total_offered}  {pct}")
+        if load in (1, 5) and total_late:
+            print(f"WARNING at {load}x: {total_late}/{total_offered} arrivals "
+                  f"were at least 50 ms late ({pct}).")
+            if total_late >= 2 and 100 * total_late >= total_offered:
+                lag_confounded = True
 else:
     print("Late-arrival counts unavailable in this older CSV.")
 
@@ -79,17 +85,6 @@ for seed in seeds:
     if base > 0:
         paired_ratios.append(overload / base)
 
-high_lag_ms = 50  # Half the benchmark's 100 ms request deadline.
-high_lag = False
-for load in (1, 5):
-    # Both service rows report the same trial-wide maximum.
-    peaks = [row["max_arrival_lag_ms"] for row in runs[load, 0].values()]
-    count = sum(peak >= high_lag_ms for peak in peaks)
-    if count:
-        high_lag = True
-        print(f"HIGH ARRIVAL LAG at {load}x: {count}/{len(peaks)} trials "
-              f"reached {high_lag_ms} ms (worst {max(peaks):.2f} ms).")
-
 if len(paired_ratios) != len(seeds):
     print("Aggregate 5x/1x: undefined; zero baseline goodput in a paired trial.")
     print("50% cliff threshold: unknown. Verdict: INCONCLUSIVE.")
@@ -98,7 +93,13 @@ else:
     hit = ratio <= 0.5
     print(f"Aggregate 5x/1x (paired median): {ratio:.2%}")
     print(f"50% cliff threshold: {'HIT' if hit else 'NOT HIT'}")
-    if high_lag:
+    legacy_lag_unknown = not has_counts and any(
+        row["max_arrival_lag_ms"] >= 50
+        for load in (1, 5) for row in runs[load, 0].values()
+    )
+    if legacy_lag_unknown:
+        print("Verdict: INCONCLUSIVE; older CSV lacks counts for observed high lag.")
+    elif lag_confounded:
         print("Verdict: INCONCLUSIVE due to high arrival lag.")
     else:
         print("Verdict:", "CLIFF OBSERVED" if hit else "NO CLIFF OBSERVED")

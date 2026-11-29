@@ -36,7 +36,7 @@ The table shows each service at 1x, 3x, and 5x. **%of1x** is the median of goodp
 
 **lag_med_ms** and **lag_max_ms** summarize the per-trial maximum arrival delay. Both services share the generator, so their lag figures repeat. Compare these delays with the 100 ms deadline. A large maximum flags a possible generator delay; the late-arrival table gives the count, offered total, and percentage at or above 50 ms for each seed and load. The all-seeds percentage pools arrivals across trials. Older CSVs lack this counter.
 
-The aggregate verdict sums both services within each seed, divides 5x by 1x, then takes the median. A ratio at or below 50% hits the cliff threshold. As a conservative diagnostic, any 1x or 5x trial with maximum arrival lag of at least 50 ms (half the deadline) makes the interpretation inconclusive. The numeric threshold result still prints. A zero aggregate baseline makes the ratio undefined.
+The aggregate verdict sums both services within each seed, divides 5x by 1x, then takes the median. A ratio at or below 50% hits the cliff threshold. Evaluate lag separately at 1x and 5x, pooling both services and all seeds within each load. Any delayed arrival prints a warning. The verdict becomes inconclusive when at least two arrivals and at least 1% of all offered arrivals at either load were 50 ms late or more. This engineering cutoff matches the calibration's 1% miss budget. Older CSVs showing high lag lack the counts needed to clear it. The numeric threshold result still prints. A zero aggregate baseline makes the ratio undefined.
 
 ## Read the result
 
