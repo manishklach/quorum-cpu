@@ -20,6 +20,22 @@ Two service processes each own eight persistent workers. A coordinator on a sepa
 
 At each scheduling pass the coordinator considers requests in arrival order (also deadline order for identical relative deadlines). It prefers up to the remaining reply count per request, allowing one extra hedge when required demand is below available worker CPUs. The global admission cap is four active requests per worker CPU. Both services share this cap.
 
+## Summarize EC2 results
+
+In the SSH session where you set `RUN` for your timestamped EC2 results, run:
+
+~~~bash
+cd ~/quorum-cpu
+git pull --ff-only
+python3 summarize.py "$RUN.csv"
+~~~
+
+For the quick-start filename, run `python3 summarize.py baseline.csv`. In a new SSH session, pass the saved CSV filename directly.
+
+The table shows each service at 1x, 3x, and 5x. **%of1x** is the median of goodput ratios paired by seed. Rejection and expiration percentages use total offered requests at that load for that service. An undefined percentage appears as `n/a`.
+
+**lag_med_ms** and **lag_max_ms** summarize the per-trial maximum arrival delay. Both services share the generator, so their lag figures repeat. Compare these delays with the 100 ms deadline. A large maximum flags a possible generator delay; the CSV cannot tell how many arrivals experienced it.
+
 ## Read the result
 
 The terminal prints absolute on-time requests per second and paired ratios to 1x. Rising rejections with stable goodput indicate a plateau. A falling success percentage by itself does not demonstrate collapse. Inspect each service and arrival lag before interpreting an aggregate decline.
