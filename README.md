@@ -1,6 +1,10 @@
 # Quorum CPU
 
-When a request needs five valid replies from eight workers, the sixth reply has no value to the caller. Which workers should get scarce CPU time while the fifth reply is still outstanding? This Linux experiment measures how far a shared userspace coordinator can go under overload before a kernel scheduling interface would earn its complexity.
+**Project status: frozen.** Active development and EC2 testing have ended. The code, protocols, and raw results remain public. [Read the technical retrospective](docs/retrospective.md).
+
+**Why we stopped.** Adaptive userspace sustained 101.7% of baseline goodput at 5x load. An oracle showed that some cache evictions cost more reader time than others, and kernel traces confirmed shared waits during refill. However, 99.6% burst-class pin precision did not translate into a repeatable p99 improvement. The randomized history repeat measured a 1.88% difference against a 10% practical threshold (exact two-sided p = 0.5625).
+
+**What would reopen the project.** For reclaim, bring a representative service trace showing shared refills consume a material share of its latency budget, plus a signal available before eviction. For scheduling, show a reproducible loss of deadline goodput in tuned userspace with redundant CPU work contributing to that loss. Either would justify a new paired experiment with a service-specific success threshold.
 
 ## Sydney EC2 result
 
@@ -14,7 +18,7 @@ On November 29, 2026, one Sydney `c6g.2xlarge` ran the adaptive userspace baseli
 
 **Decision: stop the kernel-scheduler experiment for this workload.** The preregistered gate required 5x goodput to fall to 50% or less of baseline. Both services sustained their baseline throughput as admission rejections rose. At 5x, zero of 117,575 arrivals were at least 50 ms late, so generator lag did not trigger the inconclusive-result rule. These measurements test the userspace collapse hypothesis only; a kernel implementation was never benchmarked.
 
-[Raw CSV](results/2026-11-29-sydney/baseline.csv) · [Per-service and lag summary](results/2026-11-29-sydney/summary.txt) · [Calibration and trial log](results/2026-11-29-sydney/baseline.log) · [Host and benchmark revision](results/2026-11-29-sydney/host.txt) · [SHA-256 checksums](results/2026-11-29-sydney/SHA256SUMS)
+[Raw CSV](results/2026-11-29-sydney/baseline.csv) Â· [Per-service and lag summary](results/2026-11-29-sydney/summary.txt) Â· [Calibration and trial log](results/2026-11-29-sydney/baseline.log) Â· [Host and benchmark revision](results/2026-11-29-sydney/host.txt) Â· [SHA-256 checksums](results/2026-11-29-sydney/SHA256SUMS)
 
 ## Run the baseline
 
@@ -28,7 +32,7 @@ python3 -u run.py --cal-seconds 15 --seconds 30 --seeds 10 --out baseline.csv
 
 The runner builds the C++17 binary itself. Use a fresh output filename for each run. For a wiring check, use one second for both durations and one seed. The full run spends 20 minutes on evaluation plus calibration and startup.
 
-## First EC2 measurement
+## Reproducing the EC2 measurement
 
 The userspace baseline is ready to run on a CPU-only EC2 host. Follow the [EC2 runbook](docs/ec2.md) for the Ubuntu ARM64 image, build tools, and CPU topology check. On the reference `c6g.2xlarge`, confirm that the four worker CPUs and the coordinator CPU occupy distinct cores. Use the stock Linux scheduler.
 
@@ -85,7 +89,7 @@ The follow-up [read-only tracer experiment](experiments/page-cache/shift.md) cor
 
 Across the six Sydney seeds, pin updates finished before the p99 measurement window. Longer updates also failed to predict a larger subsequent tracer p99 penalty (Spearman rho +0.03 against stock and -0.03 against stock with tracing). The saved data leave prior cache residency and the identities of selected blocks unresolved. The [offline analysis and proposed four-cell replay](experiments/page-cache/sydney-shift/offline.md) show how to test those explanations independently.
 
-The [six-seed four-cell replay](experiments/page-cache/replay.md) favors **cache history** as the explanation for the p99 gap. With the tracer's final 256 pins fixed, replaying oracle history reduced p99 in all six seeds (paired median 0.225 ms). With the oracle's final pins fixed, the benefit was smaller and less consistent (0.057 ms; four of six). Averaging the two fixed-history selection contrasts within each seed, the oracle final set won in three of six. This identifies a history effect in this workload; which individual misses caused it remains unresolved. [Per-seed contrasts](experiments/page-cache/sydney-replay/summary.txt) and [raw data, frozen pins, and residency snapshots](experiments/page-cache/sydney-replay).
+The [six-seed four-cell replay](experiments/page-cache/replay.md) favors **cache history** as the explanation for the p99 gap. With the tracer's final 256 pins fixed, replaying oracle history reduced p99 in all six seeds (paired median 0.225 ms). With the oracle's final pins fixed, the benefit was smaller and less consistent (0.057 ms; four of six). Averaging the two fixed-history selection contrasts within each seed, the oracle final set won in three of six. This exploratory association motivated the randomized repeat below. [Per-seed contrasts](experiments/page-cache/sydney-replay/summary.txt) and [raw data, frozen pins, and residency snapshots](experiments/page-cache/sydney-replay).
 
 The [per-block tail analysis](experiments/page-cache/block-tail.md) matched reads within each fixed final pin set. With tracer pins fixed, burst blocks contributed +745 net tail crossings and spread blocks offset 97, leaving +648; pinned blocks contributed zero net. Of those +648, blocks fully resident under both histories immediately after the update accounted for +451 net crossings. A start-of-epoch snapshot cannot show whether a page was later evicted or a reader waited on a resident page. The linked experiment sketch describes how to distinguish those cases.
 
