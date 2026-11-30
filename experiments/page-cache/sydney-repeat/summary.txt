@@ -1,0 +1,16 @@
+201 pass 1: TT 0.931021 ms, OT 0.951227 ms, ratio 0.9788
+201 pass 2: TT 0.943381 ms, OT 0.913635 ms, ratio 1.0326
+202 pass 1: TT 1.004226 ms, OT 1.185284 ms, ratio 0.8472
+202 pass 2: TT 1.003167 ms, OT 0.928258 ms, ratio 1.0807
+203 pass 1: TT 0.992138 ms, OT 1.101178 ms, ratio 0.9010
+203 pass 2: TT 0.994838 ms, OT 0.941716 ms, ratio 1.0564
+204 pass 1: TT 1.188447 ms, OT 1.235534 ms, ratio 0.9619
+204 pass 2: TT 1.013579 ms, OT 0.905316 ms, ratio 1.1196
+205 pass 1: TT 1.006352 ms, OT 1.023584 ms, ratio 0.9832
+205 pass 2: TT 1.048226 ms, OT 0.988645 ms, ratio 1.0603
+206 pass 1: TT 0.987387 ms, OT 0.930473 ms, ratio 1.0612
+206 pass 2: TT 1.109493 ms, OT 0.930808 ms, ratio 1.1920
+Aggregate ratio 1.018811; exact two-sided p=0.56250; without seed 205 1.018376
+Same direction across passes: 1 / 6
+Frozen positive gate: False
+Symmetric reversal gate: False
