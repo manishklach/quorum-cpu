@@ -19,7 +19,7 @@ ARMS = ["stock","tracer","oracle","stock-traced"]
 def join_group():
     (CG/"cgroup.procs").write_text(str(os.getpid()))
 
-def worker(conn, w, seed, labels):
+def worker(conn, w, seed, labels, detail=False):
     join_group()
     fd=os.open(DATA,os.O_RDONLY)
     os.posix_fadvise(fd,0,0,os.POSIX_FADV_RANDOM)
@@ -31,13 +31,16 @@ def worker(conn, w, seed, labels):
         conn.send("ready")
         start=conn.recv()
         records=[]
+        detail_epoch = detail and epoch == 3
         for i in range(N):
             for delta,block in [(0,burst[i]),(STEP//3+w*100000,spread[i])]:
                 due=start+i*STEP+delta
                 wait=due-time.monotonic_ns()
                 if wait>0: time.sleep(wait/1e9)
+                if detail_epoch: entered=time.monotonic_ns()
                 os.pread(fd,B,block*B)
-                records.append(time.monotonic_ns()-due)
+                finished=time.monotonic_ns()
+                records.append((block,due,entered,finished) if detail_epoch else finished-due)
         conn.send(records)
     conn.recv()  # keep perf targets live through final collection
 
@@ -65,7 +68,7 @@ def spawn(fn,*args):
     p=mp.Process(target=fn,args=(remote,*args));p.start();remote.close()
     return p,local
 
-def trial(seed,arm,writer):
+def trial(seed,arm,writer,record_pins=None):
     CG.mkdir()
     (CG/"memory.max").write_text(str(64*1024*1024))
     (CG/"memory.swap.max").write_text("0")
@@ -86,6 +89,7 @@ def trial(seed,arm,writer):
             selected=set()
             if arm=="oracle": selected=set([b for b in tie if b in burst][:K])
             if arm=="tracer": selected=set(sorted(tie,key=scores.__getitem__,reverse=True)[:K])
+            if record_pins is not None: record_pins.append(sorted(selected))
             helper[1].send(selected);assert helper[1].recv()=="ok"
             update_ms=(time.monotonic()-decision)*1000
             start=time.monotonic_ns()+50_000_000

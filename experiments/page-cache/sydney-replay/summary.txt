@@ -1,0 +1,20 @@
+seed   TT_ms   TO_ms   OT_ms   OO_ms   O/T final-set intersection
+201   1.041   1.148   0.954   1.172   167/256
+202   1.221   1.021   1.019   1.038   161/256
+203   1.157   1.553   1.004   0.953   156/256
+204   1.382   1.215   1.133   1.211   144/256
+205   1.699   1.626   0.939   1.518   135/256
+206   1.492   1.128   1.207   0.905   120/256
+Contrasts in milliseconds; positive favors oracle. Paired medians; descriptive six-seed bootstrap intervals.
+diagonal TT-OO      : +0.182 [+0.020, +0.396]; positive in 5/6
+history TT-OT       : +0.225 [+0.120, +0.523]; positive in 6/6
+history TO-OO       : +0.057 [-0.021, +0.412]; positive in 4/6
+selection TT-TO     : +0.119 [-0.252, +0.282]; positive in 4/6
+selection OT-OO     : -0.048 [-0.399, +0.176]; positive in 2/6
+interaction         : +0.165 [-0.192, +0.448]; positive in 5/6
+average history     : +0.191 [+0.062, +0.406]; positive in 6/6
+average selection   : -0.059 [-0.213, +0.212]; positive in 3/6
+TT early p99=1.085, late p99=1.406, resident MiB=59.783, tail pinned pct=0.000
+TO early p99=1.073, late p99=1.432, resident MiB=59.232, tail pinned pct=0.000
+OT early p99=0.925, late p99=1.053, resident MiB=60.225, tail pinned pct=0.000
+OO early p99=0.950, late p99=1.215, resident MiB=60.121, tail pinned pct=0.000
