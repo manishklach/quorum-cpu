@@ -1,0 +1,8 @@
+NAME           START MAJ:MIN
+loop0                  7:0  
+loop1                  7:1  
+loop2                  7:2  
+nvme0n1              259:0  
+├─nvme0n1p1  2099200 259:1  
+├─nvme0n1p15    2048 259:2  
+└─nvme0n1p16  206848 259:3  

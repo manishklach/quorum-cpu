@@ -1,0 +1,4 @@
+189 initially fully resident unpinned burst blocks in both traced cells
+off p99 ms TT, OT, gap: 1.051255 1.463791 -0.412536
+on p99 ms TT, OT, gap: 1.181008 1.243871 -0.062863
+evicted_refill_folio_wait TT-only 31 OT-only 52 net -21

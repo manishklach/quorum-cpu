@@ -1,0 +1,24 @@
+{
+  "tids": [
+    1634,
+    1635,
+    1636,
+    1637,
+    1638,
+    1639,
+    1640,
+    1641
+  ],
+  "due_ns": 138974178813,
+  "post_snapshot_ns": 138308525846,
+  "stats": {
+    "cpu7": "entries: 7962\noverrun: 0\ncommit overrun: 0\nbytes: 601432\noldest event ts:   138.308634\nnow ts:   142.047366\ndropped events: 0\nread events: 0\n",
+    "cpu6": "entries: 7592\noverrun: 0\ncommit overrun: 0\nbytes: 581224\noldest event ts:   138.308656\nnow ts:   142.047432\ndropped events: 0\nread events: 0\n",
+    "cpu5": "entries: 7523\noverrun: 0\ncommit overrun: 0\nbytes: 579688\noldest event ts:   138.308582\nnow ts:   142.047486\ndropped events: 0\nread events: 0\n",
+    "cpu4": "entries: 7529\noverrun: 0\ncommit overrun: 0\nbytes: 565400\noldest event ts:   138.308623\nnow ts:   142.047534\ndropped events: 0\nread events: 0\n",
+    "cpu3": "entries: 7470\noverrun: 0\ncommit overrun: 0\nbytes: 576444\noldest event ts:   138.308564\nnow ts:   142.047579\ndropped events: 0\nread events: 0\n",
+    "cpu2": "entries: 7771\noverrun: 0\ncommit overrun: 0\nbytes: 589924\noldest event ts:   138.308611\nnow ts:   142.047625\ndropped events: 0\nread events: 0\n",
+    "cpu1": "entries: 7637\noverrun: 0\ncommit overrun: 0\nbytes: 583944\noldest event ts:   138.974241\nnow ts:   142.047670\ndropped events: 0\nread events: 0\n",
+    "cpu0": "entries: 7691\noverrun: 0\ncommit overrun: 0\nbytes: 574012\noldest event ts:   138.282848\nnow ts:   142.047714\ndropped events: 0\nread events: 0\n"
+  }
+}

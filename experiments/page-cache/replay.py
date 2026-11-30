@@ -23,7 +23,7 @@ def snapshot(mapping):
         raise OSError(ctypes.get_errno(),"mincore")
     return bytes(v & 1 for v in vec)
 
-def replay(seed, cell, pins, reads, summaries, snapshots):
+def replay(seed, cell, pins, reads, summaries, snapshots, diagnostic=None):
     history, final = cell
     CG.mkdir()
     (CG/"memory.max").write_text(str(64*1024*1024))
@@ -39,20 +39,27 @@ def replay(seed, cell, pins, reads, summaries, snapshots):
         helper=spawn(keeper)
         trace=None
         try:
-            trace=ReaderTrace([p.pid for p,c in workers])
+            if diagnostic is None:
+                trace=ReaderTrace([p.pid for p,c in workers])
+            else:
+                diagnostic.prepare([p.pid for p,c in workers])
             for epoch in range(4):
                 for _,c in workers: assert c.recv()=="ready"
                 due=time.monotonic_ns()+700_000_000
                 selected=set(pins[history if epoch<3 else final][epoch])
-                if epoch==3: before=snapshot(m)
+                if epoch==3:
+                    if diagnostic is not None: diagnostic.start()
+                    before=snapshot(m)
                 start=time.monotonic_ns()
                 helper[1].send(selected);assert helper[1].recv()=="ok"
                 update_ms=(time.monotonic_ns()-start)/1e6
                 if epoch==3: after=snapshot(m)
                 assert time.monotonic_ns()<due-10_000_000
+                if epoch==3 and diagnostic is not None: diagnostic.mark(due)
                 for _,c in workers:c.send(due)
                 groups=[c.recv() for _,c in workers]
-                trace.scores(B,2*N,2*N)
+                if trace: trace.scores(B,2*N,2*N)
+                if epoch==3 and diagnostic is not None: diagnostic.stop()
                 if epoch!=3: continue
                 lat=[]
                 for w,group in enumerate(groups):

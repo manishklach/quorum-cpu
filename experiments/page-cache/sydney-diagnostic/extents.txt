@@ -1,0 +1,9 @@
+Filesystem type is: ef53
+File size of /var/tmp/cache-shift.data is 67108864 (131072 blocks of 512 bytes)
+ ext:     logical_offset:        physical_offset: length:   expected: flags:
+   0:        0..   49151:    2572288..   2621439:  49152:            
+   1:    49152..   65535:    2916352..   2932735:  16384:    2621440:
+   2:    65536..   81919:    3031040..   3047423:  16384:    2932736:
+   3:    81920..  114687:    2883584..   2916351:  32768:    3047424:
+   4:   114688..  131071:    5406720..   5423103:  16384:    2916352: last,eof
+/var/tmp/cache-shift.data: 5 extents found
